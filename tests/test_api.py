@@ -1255,3 +1255,13 @@ def test_web_pages_of_other_sites_are_refused(env):
     named = replace(env.config, hostnames=frozenset({"box.tail1234.ts.net"}))
     with TestClient(create_app(named), client=("127.0.0.1", 1)) as other:
         assert other.get("/health", headers={"Host": "box.tail1234.ts.net:65535"}).status_code == 200
+
+
+def test_the_published_manual_shows_nothing_of_the_machine_it_is_built_on(tmp_path):
+    from tokenia import site
+
+    text, page = site.page()
+    assert text.startswith("# Tokenia API manual\n\n> The reference for a default install")
+    assert str(Path.home()) not in text + page and "~/.local/share/tokenia" in text
+    assert "status(); setInterval" not in page and "| `claude` | agent |" in text
+    assert site.main([str(tmp_path / "out")]) == 0 and (tmp_path / "out" / "index.html").exists()

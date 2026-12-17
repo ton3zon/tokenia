@@ -34,10 +34,11 @@ def render(state: Any, base_url: str, local_help: dict[str, str | None] | None =
 
 def body(state: Any, base_url: str, local_help: dict[str, str | None] | None = None) -> str:
     config, registry = state.config, state.registry
-    cfg = str(CONFIG_DIR).replace(str(Path.home()), "~", 1)
+    cfg = tilde(CONFIG_DIR)
+    published = getattr(state, "published", False)  # the reference online: no machine of its own
     who = ", ".join(f"`{net}`" for net in config.allowed_clients)
     opencode = [m for m in config.models.values() if m.vendor == "opencode"]
-    oc_names = ", ".join(f"`{m.id}`" for m in opencode) or "none configured"
+    oc_names = ", ".join(f"`{m.id}`" for m in opencode) or ("agents on your chat models" if published else "none configured")
     oc_table = "\n".join(["| agent | chat model | |", "|---|---|---|"] + [
         f"| `{m.id}` | `{m.model}` | {m.description} |" for m in opencode]) if opencode else \
         "None is configured: add `[models.<id>]` tables to `opencode.toml` (its comments show how)."
@@ -68,11 +69,17 @@ def body(state: Any, base_url: str, local_help: dict[str, str | None] | None = N
     sessions = len(state.store.list_sessions())
     running = sum(1 for run in state.runs.runs.values() if not run.finished)
     v1 = f"{base_url}/v1"
+    status_line = ("A default install's agent models (the CLI's model name or version pattern inside); a running "
+                   "Tokenia lists yours, with your providers' models, and their status." if published else
+                   f"Live list (also `GET /v1/models`). Right now: {sessions} sessions, {running} responses running.")
+    note = ("\n> The reference for a default install of [Tokenia](https://github.com/ton3zon/tokenia). A running "
+            "Tokenia serves this manual at `/help`, for your own models, providers and settings.\n"
+            if published else "")
     oc_windows = ", ".join(f"`{m.id}` {m.context_tokens // 1024}k" for m in config.models.values()
                            if m.vendor == "opencode" and m.context_tokens) or "none configured"
 
     return f"""# Tokenia API manual
-
+{note}
 One endpoint for the coding agents on this machine (Claude Code, Codex, Cursor, and OpenCode on
 Tokenia's own chat models, as headless calls or persistent sessions), plus the chat, image, video and audio
 models of the providers it is set up with (see Models).
@@ -99,7 +106,7 @@ models of the providers it is set up with (see Models).
   `background` responses and videos (those are jobs: cancel them explicitly).
 - **Privacy:** prompts and responses are never logged. Background agent results are kept for
   {config.result_ttl_seconds // 3600} h so they can be fetched, then erased; a response's record (ids, status,
-  token counts) is deleted after {config.record_ttl_seconds // 86400} days. Data lives in `{config.root}`.
+  token counts) is deleted after {config.record_ttl_seconds // 86400} days. Data lives in `{tilde(config.root)}`.
   Headless agent calls leave no transcript in the CLIs' own folders (`~/.claude`, `~/.codex`,
   `~/.cursor`); sessions keep theirs, which the CLI resumes from.
   Requests to a provider's models go to that provider; Tokenia keeps none of them. A provider file's
@@ -142,7 +149,7 @@ models of the providers it is set up with (see Models).
 
 ## Models
 
-Live list (also `GET /v1/models`). Right now: {sessions} sessions, {running} responses running.
+{status_line}
 
 | id | type | runs on | model inside | effort | notes |
 |---|---|---|---|---|---|
@@ -306,7 +313,7 @@ Claude, Codex and Cursor keep a session's conversation in their usual folders (`
   `compact_unsupported`); it compacts on its own. `GET /v1/models` shows which can
   (`"compact": true`). Instructions sent in Codex's messages are sent again on the next turn, as the
   summary may have dropped them. Every CLI also compacts on its own when its context runs full.
-- **OpenCode** keeps each session in its own folder (`{config.root}/agents/`), apart from your
+- **OpenCode** keeps each session in its own folder (`{tilde(config.root)}/agents/`), apart from your
   own OpenCode: `tokenia open` uses that folder (OpenCode asks before acting, as there is no
   sandbox), and taking over one of your OpenCode conversations copies it in, so the two go their
   own ways. Give `workspace` with it: OpenCode doesn't record the folder.
@@ -561,7 +568,7 @@ model takes ({oc_windows}) and compacts the conversation below it, which keeps t
 - **Instructions:** a session's instructions are a file OpenCode reads; when they change, OpenCode
   tells the model which ones now apply.
 - **Data:** each session keeps OpenCode's own config and conversation under
-  `{config.root}/agents/<session id>/`, deleted with the session; a headless call's is deleted
+  `{tilde(config.root)}/agents/<session id>/`, deleted with the session; a headless call's is deleted
   when it ends.
 - **Settings:** `{cfg}/opencode.toml`: text added to every run (`instructions`), OpenCode's own
   options (`[settings]`, e.g. MCP servers, or `[settings.agent.build]` `prompt` to replace its system
@@ -675,7 +682,7 @@ provider unchanged (`extra_body`).
   `loras`, `memory` and `prompt_expander` its server reports.
 - `GET /v1/loras` → `{{"data": [{{"name", "model", "file", "size_mb", "usable", "problem"}}], "folder"}}`; `problem`
   says why a LoRA can't be used.
-- Logs: `{config.log_dir}` (requests and run metadata only).
+- Logs: `{tilde(config.log_dir)}` (requests and run metadata only).
 - Settings, in `{cfg}/`: `config.toml` (server, storage, agents' limits and timeouts,
   providers' timeouts; an unknown setting is an error); one file per agent platform (`opencode.toml`, `claude.toml`,
   `codex.toml`, `cursor.toml`: executable, settings, models, `[internals]` switches); API keys (`keys.toml`);
@@ -873,8 +880,15 @@ def local_sections(config: Any, base_url: str, local_help: dict[str, str | None]
     return "\n".join(parts)
 
 
-def to_html(text: str, base_url: str) -> str:
-    """The manual as a page with a menu of its sections; the contents line is left to the Markdown."""
+def tilde(path: Any) -> str:
+    """A path as the manual shows it: under the home folder as ~ (no user name on the page)."""
+    text, home = str(path), str(Path.home())
+    return "~" + text[len(home):] if text == home or text.startswith(home + "/") else text
+
+
+def to_html(text: str, base_url: str, live: bool = True) -> str:
+    """The manual as a page with a menu of its sections; the contents line is left to the Markdown.
+    `live`: served by Tokenia, so the header shows its local models' status from /health."""
 
     text = re.sub(r"^\*\*Contents:\*\*.*\n\n", "", text, count=1, flags=re.MULTILINE)
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {
@@ -882,8 +896,9 @@ def to_html(text: str, base_url: str) -> str:
     body = re.sub(r'(<h1[^>]*>)<a class="anchor"[^>]*>#</a>', r"\1", md.convert(text), count=1)
     nav = "\n".join(f'<a class="l{level}" href="#{anchor}">{html.escape(html.unescape(name))}</a>'
                     for level, anchor, name in headings(md.toc_tokens))
-    return (PAGE.replace("@@BASE@@", html.escape(base_url)).replace("@@NAV@@", nav)
+    page = (PAGE.replace("@@BASE@@", html.escape(base_url)).replace("@@NAV@@", nav)
             .replace("@@BODY@@", body))
+    return page if live else page.replace("status(); setInterval(status, 5000);", "")
 
 
 def headings(tokens: list[dict[str, Any]]) -> list[tuple[int, str, str]]:
