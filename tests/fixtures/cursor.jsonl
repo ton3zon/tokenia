@@ -1,0 +1,100 @@
+{"type":"system","subtype":"init","cwd":"/ws","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","model":"Composer 2.5","permissionMode":"default","tools":["Bash","Edit","Read","Write"],"mcp_servers":[]}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Write two short sentences about the sea, then list the files in this directory with a tool, then write one more sentence."}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487"}
+{"type":"thinking","subtype":"delta","text":"The","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379154}
+{"type":"thinking","subtype":"delta","text":" user","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379191}
+{"type":"thinking","subtype":"delta","text":" wants","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379281}
+{"type":"thinking","subtype":"delta","text":" me","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379375}
+{"type":"thinking","subtype":"delta","text":" to:\n1. Write two short sentences about the sea\n\n2. List the files in this directory with a tool\n\nThen I'll write one more sentence.","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379973}
+{"type":"thinking","subtype":"completed","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"The"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" sea"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" stretches"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" toward"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" the"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" horizon"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":","}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" restless"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" and"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" wide"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"."}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" Salt"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" air"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" and"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" rolling"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" waves"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" shape"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" the"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" edge"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" of"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379974}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" the"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" land"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":".\n\n"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Listing"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" files"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" in"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" the"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" workspace"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" directory"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":".\n"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"The sea stretches toward the horizon, restless and wide. Salt air and rolling waves shape the edge of the land.\n\nListing files in the workspace directory.\n"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","model_call_id":"ce2da794-c177-5d0f-b56e-6be502de2cc9-0-pyem","timestamp_ms":1796353379975}
+{"type":"tool_call","subtype":"started","call_id":"call-2eb38a83-4e30-526d-85ac-57df08988026-composer_call_dNL8VQhC\nfc_xd52a92b-ccb8-9a17-8668-0a30982035b9_0","tool_call":{"globToolCall":{"args":{"targetDirectory":"/ws","globPattern":"*"}},"hookAdditionalContexts":[],"toolCallId":"call-2eb38a83-4e30-526d-85ac-57df08988026-composer_call_dNL8VQhC\nfc_xd52a92b-ccb8-9a17-8668-0a30982035b9_0","startedAtMs":"1796353379964"},"model_call_id":"ce2da794-c177-5d0f-b56e-6be502de2cc9-0-pyem","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353379975}
+{"type":"tool_call","subtype":"completed","call_id":"call-2eb38a83-4e30-526d-85ac-57df08988026-composer_call_dNL8VQhC\nfc_xd52a92b-ccb8-9a17-8668-0a30982035b9_0","tool_call":{"globToolCall":{"args":{"targetDirectory":"/ws","globPattern":"*"},"result":{"success":{"pattern":"*","path":"/ws","files":["hello.txt"],"totalFiles":1,"clientTruncated":false,"ripgrepTruncated":false}}},"hookAdditionalContexts":[],"toolCallId":"call-2eb38a83-4e30-526d-85ac-57df08988026-composer_call_dNL8VQhC\nfc_xd52a92b-ccb8-9a17-8668-0a30982035b9_0","startedAtMs":"1796353379964","completedAtMs":"1796353380010"},"model_call_id":"ce2da794-c177-5d0f-b56e-6be502de2cc9-0-pyem","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380035}
+{"type":"thinking","subtype":"delta","text":"The","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380325}
+{"type":"thinking","subtype":"delta","text":" director","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380346}
+{"type":"thinking","subtype":"delta","text":"y has one file: hello.txt.\n\nNow I'll write one more sentence.","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"thinking","subtype":"completed","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"B"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"ene"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"ath"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" the"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" surface"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":","}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" countless"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" lives"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" move"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380766}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" in"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380777}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" a"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380777}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" world"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380777}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" we"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380777}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" only"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380777}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" glimpse"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380777}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" from"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380777}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" above"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":".\n\n"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"**"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Files"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" in"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" this"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" directory"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":":**"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" `"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"hello"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":".txt"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"`"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" ("}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"only"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" item"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" in"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":" `/"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"tmp"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"/cl"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"aude"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"-"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"100"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"0"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"/s"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"/"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"912"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"923"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"810"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"255"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"/sc"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"ratch"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"pad"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"/cli"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"/w"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"s"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"5"}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"`)."}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","timestamp_ms":1796353380778}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Beneath the surface, countless lives move in a world we only glimpse from above.\n\n**Files in this directory:** `hello.txt` (only item in `/ws`)."}]},"session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487"}
+{"type":"result","subtype":"success","duration_ms":2329,"duration_api_ms":2329,"is_error":false,"result":"The sea stretches toward the horizon, restless and wide. Salt air and rolling waves shape the edge of the land.\n\nListing files in the workspace directory.\nBeneath the surface, countless lives move in a world we only glimpse from above.\n\n**Files in this directory:** `hello.txt` (only item in `/ws`).","session_id":"f62e5a38-4dc3-542c-8244-1de57ce9f487","request_id":"ce2da794-c177-5d0f-b56e-6be502de2cc9","usage":{"inputTokens":248,"outputTokens":223,"cacheReadTokens":23808,"cacheWriteTokens":0,"reasoningTokens":98}}

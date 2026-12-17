@@ -1,0 +1,45 @@
+# OpenCode, as Tokenia runs it for the OpenCode models (~/.config/tokenia/opencode.toml).
+# Everything is optional: the settings shown are the built-in defaults; uncomment a line to
+# change it. There are no OpenCode models until you add some (see the end). Restart the service after editing:
+#   tokenia restart
+
+# executable = "opencode"
+# base_url = "http://127.0.0.1:65535/v1"   # the chat API OpenCode calls; default: Tokenia itself, at its port
+# sandbox = "bwrap"              # runs OpenCode unless extra_access is yolo; "" = never
+# env = { OPENCODE_FLAGS = "todo" }        # extra environment for OpenCode; this one turns on its to-do tool
+
+# Text added to every OpenCode run, after OpenCode's own system prompt (and before a
+# session's or call's own instructions):
+# instructions = """
+# Run the tests before you say you are done.
+# """
+
+# The settings table below is merged into OpenCode's own config (opencode.json); any OpenCode option works.
+#
+# Replace OpenCode's own system prompt (its "build" agent, the one Tokenia runs):
+# [settings.agent.build]
+# prompt = """
+# You are a careful coding agent. ...
+# """
+#
+# MCP servers for every OpenCode run (sessions can also bring their own):
+# [settings.mcp.kb]
+# type = "local"
+# command = ["python3", "/path/to/server.py"]
+
+# Models: model is the Tokenia chat model OpenCode calls (a provider's, see providers/);
+# context_tokens is the window OpenCode assumes (it compacts below it; required); options go
+# with every request; input lists what OpenCode may show the model (text, image, ...).
+# [models.opencode-fast]
+# model = "chat-fast"
+# description = "OpenCode on chat-fast"
+# context_tokens = 131072
+# output_tokens = 16384
+# input = ["text", "image"]
+#
+# [models.opencode-strong]
+# model = "chat-strong"
+# context_tokens = 262144
+# output_tokens = 32768
+# options = { reasoning = { effort = "high" } }     # whatever the provider takes
+# enabled = false                # in a model's table: removes that model

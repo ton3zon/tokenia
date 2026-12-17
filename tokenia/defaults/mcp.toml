@@ -1,0 +1,58 @@
+# MCP tool servers for the agents (~/.config/tokenia/mcp.toml). Everything is optional; an
+# unknown setting is an error. Your [servers] and [attach] are read again within a few
+# seconds of an edit; changes to [builtin.*] take a restart:
+#   tokenia restart
+#
+# Built-in groups are served by Tokenia itself at /mcp/<group> (streamable HTTP): from this
+# machine with no key, from other allowed devices with an API key, like the rest of the API.
+
+# [builtin.search]
+# web_search, through a SearXNG instance (its JSON API must be on). Off until searxng is set.
+# searxng = "http://127.0.0.1:8080"
+# results = 8                    # per search, unless the call asks for another number
+# max_results = 20
+# timeout_seconds = 20
+# enabled = true
+
+# [builtin.image]
+# generate_image, edit_image (and list_loras with a local model), on Tokenia's image models.
+# Files go to the run's workspace; other MCP clients get the images inline.
+# models = ["image-local", "image-remote"]   # required: image models; the first is the default
+# folder = "media"               # in the workspace; a call can name another (inside workspace or scope)
+# enabled = true                 # on once this table is here (and a listed model is configured)
+
+# [builtin.video]
+# start_video, video_status (it can wait, and saves the finished video and its last frame) and
+# cancel_video, on Tokenia's video models. Other MCP clients get the download address.
+# models = ["video-remote"]      # required: video models; the first is the default
+# folder = "media"
+# enabled = true                 # on once this table is here (and a listed model is configured)
+
+# [builtin.audio]
+# speak: text to speech or a sound effect, saved as a file (other MCP clients get it inline).
+# models = ["audio-remote"]      # required: audio models; the first is the default
+# folder = "media"
+# enabled = true                 # on once this table is here (and a listed model is configured)
+
+# [builtin.vision]
+# describe_image: a chat model that sees answers about images, for agents whose model can't.
+# models = ["chat-fast"]         # required: chat models that read images
+# enabled = true
+
+# Your own MCP servers (streamable HTTP), by name. Headers stay secret: never listed or logged.
+# [servers.kb]
+# url = "http://127.0.0.1:9000/mcp"
+# headers = { Authorization = "Bearer ..." }   # secrets go here, not in the url (Codex gets the url on its command line)
+# timeout = 60                   # seconds for one tool call
+
+# Which runs get which servers: an agent model's own list, else its platform's, else default.
+# A session or call can pick its own by name instead ("tools": [...], [] for none), or bring
+# more with mcp_servers (the same name replaces one from here). GET /v1/tools lists them all.
+# Cursor's CLI takes no MCP servers per run, so it gets none. With any server, Claude Code
+# reads only these (not its own global MCP settings).
+# [attach]
+# default = ["image"]
+# opencode = ["search", "image"] # search also turns off OpenCode's own websearch (it needs an Exa account)
+# claude = ["kb"]
+# opencode-strong = ["search", "image", "vision"]   # e.g. for a model that can't see images
+# claude-flash = []              # a model's own list wins over its platform's

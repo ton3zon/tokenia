@@ -1,0 +1,27 @@
+# Cursor Agent, as Tokenia runs it for the cursor* models (~/.config/tokenia/cursor.toml).
+# Everything is optional: the values shown are the built-in defaults; uncomment a line to
+# change it. Restart the service after editing:
+#   tokenia restart
+
+# executable = "agent"
+
+# Features that read or remove Cursor Agent's private files in ~/.cursor: chats/,
+# projects/<workspace>/agent-transcripts/, store.db locks.
+# Cursor Agent doesn't document them, so a new version may change them: if one breaks, set it
+# to false and that feature is unavailable (each says what off means).
+# [internals]
+# history = true    # GET /v1/sessions/{id}/history and an import's last_exchange (off: 501 history_unavailable)
+# terminal = true   # noticing the conversation open in the CLI by hand (off: never noticed, so turns aren't held back)
+# erase = true      # deleting a session deletes its conversation, and headless calls leave nothing behind (off: kept)
+# import = true     # POST /v1/sessions with an existing conversation's id (off: 501 import_unavailable)
+
+# Models: model is the CLI's alias, an exact model id, or a pattern ("gpt-*-sol") that
+# resolves to the newest matching model; effort is the reasoning effort.
+#
+# [models.cursor]
+# model = "grok-*-high"
+#
+# [models.cursor-flash]
+# model = "composer-2.5"
+#
+# enabled = false                # in a model's table: removes that model

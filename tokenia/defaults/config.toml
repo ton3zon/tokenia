@@ -1,0 +1,45 @@
+# Tokenia settings (~/.config/tokenia/config.toml). Everything is optional: each line shows
+# a built-in default; uncomment it to change it. An unknown name is an error, so typos show.
+# Restart after editing: tokenia restart
+#
+# Beside this file: keys.toml (API keys: tokenia keys add NAME), one file per agent platform
+# (opencode.toml; claude.toml, codex.toml, cursor.toml only to change something, e.g.
+# `executable = "agent"` or `[models.cursor-flash]` with `enabled = false`), mcp.toml (tool
+# servers), and in providers/ one file per model provider: any API in OpenAI's format, with its
+# URL, key and models (the manual, /help, shows the form).
+
+[server]
+# host = "127.0.0.1"             # "0.0.0.0" to take calls from other devices (add them below)
+#                                # (one address of this machine also works; then the tokenia command, agents'
+#                                # tools and OpenCode call from that address, so add it to keyless_clients)
+# port = 65535
+# allowed_clients = ["127.0.0.0/8", "::1/128"]   # e.g. add "192.168.1.0/24" (a LAN), "100.64.0.0/10" (Tailscale)
+# keyless_clients = ["127.0.0.0/8", "::1/128"]   # everyone else needs a key from keys.toml
+# hostnames = []                # names callers reach this machine by, besides IP addresses, localhost and its own
+#                                # name (e.g. a Tailscale MagicDNS name); others are refused (DNS rebinding)
+
+[storage]
+# root = "~/.local/share/tokenia"   # all of Tokenia's data: database, logs, temporary workspaces, sessions' folders
+# result_ttl_hours = 24          # how long background results are kept
+# record_ttl_days = 30           # then a response's record (ids, status, tokens) is deleted
+# purge_minutes = 10             # how often expired results and records are deleted
+# log_max_mb = 10                # the log rotates at this size
+# log_files = 5                  # rotated logs kept
+
+[agents]
+# timeout_seconds = 86400        # default and maximum per turn
+# max_concurrent = 8             # turns at once; more wait as "queued"
+# live_minutes = 10              # a finished response stays in memory (activity, replies, still_running)
+# model_refresh_hours = 6        # patterns such as gpt-*-sol are resolved again
+# command_timeout_seconds = 120  # short CLI commands: export, import, delete, opening a conversation
+# background_grace_seconds = 120 # Claude: time to take up background work that ended, before the turn ends
+# max_instructions = 100000      # characters: instructions (inline or a file), a message into a running turn
+# quota_cache_seconds = 60       # GET /v1/quota reuses an answer this long
+# quota_timeout_seconds = 60     # for a CLI to report its quota
+
+[services]
+# A provider file's own timeout_seconds wins over these.
+# chat_timeout_seconds = 900     # a provider's chat answer
+# image_timeout_seconds = 300    # a provider's image
+# audio_timeout_seconds = 300    # a provider's audio
+# video_timeout_seconds = 120    # a provider's answer about a video job
