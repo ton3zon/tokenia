@@ -110,7 +110,7 @@ def test_open_runs_the_cli_with_the_sessions_setup(env, monkeypatch):
         "instructions": "Be kind.", "instruction_files": [str(env.tmp / "rules.md")],
         "mcp_servers": {"kb": {"url": "http://x/mcp", "headers": {"A": "secret"}}}}).json()
     monkeypatch.setattr(cli, "load_config", lambda: env.config)
-    monkeypatch.setattr(cli, "active", lambda: True)
+    monkeypatch.setattr(cli, "get", lambda path, timeout=3: c.get(path).json())  # the service answers
     seen = []
 
     def call(method, path, body=None, timeout=300):
