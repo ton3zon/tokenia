@@ -739,7 +739,7 @@ body { margin: 0; background: var(--bg); color: var(--text);
        font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
 header { position: sticky; top: 0; z-index: 5; display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
          padding: 10px 22px; background: var(--panel); border-bottom: 1px solid var(--line); }
-header .brand { font-weight: 650; font-size: 16px; }
+header .brand { font-weight: 650; font-size: 16px; color: inherit; text-decoration: none; }
 header .base { color: var(--muted); font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
 #models { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
@@ -898,7 +898,10 @@ def to_html(text: str, base_url: str, live: bool = True) -> str:
                     for level, anchor, name in headings(md.toc_tokens))
     page = (PAGE.replace("@@BASE@@", html.escape(base_url)).replace("@@NAV@@", nav)
             .replace("@@BODY@@", body))
-    return page if live else page.replace("status(); setInterval(status, 5000);", "")
+    if live:
+        return page
+    return (page.replace("status(); setInterval(status, 5000);", "")  # the website: no Tokenia behind it
+            .replace('<span class="brand">Tokenia</span>', '<a class="brand" href="../">Tokenia</a>'))
 
 
 def headings(tokens: list[dict[str, Any]]) -> list[tuple[int, str, str]]:

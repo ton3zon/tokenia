@@ -17,7 +17,7 @@ and OpenCode**, and for the model providers you use.
 - **Quota:** how much of your Claude and Codex plans' usage windows is left.
 - **Private by default:** listens on localhost only; prompts and responses are never logged.
 
-**Manual:** <https://ton3zon.github.io/tokenia/>, every route, field and setting. A running
+**Manual:** <https://ton3zon.github.io/tokenia/manual/>, every route, field and setting. A running
 Tokenia serves the same manual at <http://127.0.0.1:65535/help> (a page in a browser, Markdown
 otherwise), for your own models, providers and settings.
 

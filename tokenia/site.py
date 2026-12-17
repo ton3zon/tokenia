@@ -1,20 +1,76 @@
-"""The manual as a static page, for the project's website: `python -m tokenia.site OUT_DIR`.
+"""The project's website: `python -m tokenia.site OUT_DIR` writes a short front page
+(index.html) and the manual (manual/index.html, and manual.md).
 
-It is rendered for a default install (built-in models, no providers, no tool groups), with no
-machine behind it: nothing of the machine that builds it appears."""
+The manual is rendered from the code for a default install (built-in models, no providers, no
+tool groups), with no machine behind it: nothing of the machine that builds it appears."""
 
 from __future__ import annotations
 
+import html
+import re
 import sys
 import tempfile
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
+import markdown
+
 from . import manual
 from .config import DEFAULT_PORT, load_config
 
 BASE_URL = f"http://127.0.0.1:{DEFAULT_PORT}"
+REPO = "https://github.com/ton3zon/tokenia"
+
+BRIEF = f"""\
+# Tokenia
+
+**One OpenAI-compatible API for the coding agents on your machine (Claude Code, Codex, Cursor
+and OpenCode) and for the model providers you use.**
+
+Call an agent like a model: `"model": "claude"` runs Claude Code headless in a workspace you name,
+on your own CLI login and plan. Any OpenAI SDK or plain HTTP works.
+
+```python
+from openai import OpenAI
+client = OpenAI(base_url="{BASE_URL}/v1", api_key="local")   # no key on this machine
+
+r = client.chat.completions.create(model="claude",
+        messages=[{{"role": "user", "content": "List the TODOs in this repo"}}],
+        extra_body={{"workspace": "/home/me/project"}})
+print(r.choices[0].message.content)
+```
+
+## What it does
+
+- **Agents as models:** `claude`, `codex`, `cursor` (each with a faster `-flash`), and OpenCode on
+  any chat model you configure, as headless calls.
+- **Sessions:** persistent conversations with a workspace, instructions, MCP servers and tools.
+  Turns run in the background, stream, take messages mid-turn, compact or cancel; `tokenia open`
+  continues a session in the CLI itself.
+- **Providers:** any OpenAI-compatible API (chat, images, speech, video), remote or local, one small
+  file each; requests pass through as they are.
+- **Tools:** built-in MCP groups (web search, images, speech, video, vision) and your own MCP
+  servers, attached to agent runs.
+- **Quota:** what is left of your Claude and Codex plans' usage windows.
+- **Private by default:** listens on localhost only; prompts and answers are never logged.
+
+## Install
+
+Linux with systemd, Python 3.11+, and the agent CLIs you want, installed and logged in.
+
+```sh
+pipx install git+{REPO}
+tokenia install        # config templates, and the service (starts at login)
+tokenia status
+```
+
+## Read on
+
+- [The manual](manual/): every route, field and setting (a running Tokenia serves it at `/help`,
+  for your own setup).
+- [The source]({REPO}): README, configuration, development. Apache-2.0.
+"""
 
 
 def page() -> tuple[str, str]:
@@ -31,13 +87,38 @@ def page() -> tuple[str, str]:
     return text, manual.to_html(text, BASE_URL, live=False)
 
 
+def front() -> str:
+    """The front page, in the manual's style."""
+    style = re.search(r"<style>.*?</style>", manual.PAGE, flags=re.S)
+    body = markdown.markdown(BRIEF, extensions=["fenced_code"])
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenia</title>
+<meta name="description" content="One OpenAI-compatible API for the coding agents on your machine and your model providers">
+{style.group(0) if style else ""}
+<style>.front {{ max-width: 860px; margin: 0 auto; padding: 24px; }} header a {{ margin-left: 16px; }}</style>
+</head>
+<body>
+<header><span class="brand">Tokenia</span><a href="manual/">Manual</a><a href="{html.escape(REPO)}">GitHub</a></header>
+<main class="front">
+{body}
+</main>
+</body>
+</html>
+"""
+
+
 def main(argv: list[str]) -> int:
     out = Path(argv[0] if argv else "site")
-    out.mkdir(parents=True, exist_ok=True)
-    text, html = page()
-    (out / "index.html").write_text(html)
+    (out / "manual").mkdir(parents=True, exist_ok=True)
+    text, page_html = page()
+    (out / "index.html").write_text(front())
+    (out / "manual" / "index.html").write_text(page_html)
     (out / "manual.md").write_text(text)
-    print(f"wrote {out}/index.html and {out}/manual.md")
+    print(f"wrote {out}/index.html, {out}/manual/index.html and {out}/manual.md")
     return 0
 
 

@@ -1264,4 +1264,6 @@ def test_the_published_manual_shows_nothing_of_the_machine_it_is_built_on(tmp_pa
     assert text.startswith("# Tokenia API manual\n\n> The reference for a default install")
     assert str(Path.home()) not in text + page and "~/.local/share/tokenia" in text
     assert "status(); setInterval" not in page and "| `claude` | agent |" in text
-    assert site.main([str(tmp_path / "out")]) == 0 and (tmp_path / "out" / "index.html").exists()
+    assert site.main([str(tmp_path / "out")]) == 0 and (tmp_path / "out" / "manual" / "index.html").exists()
+    front = (tmp_path / "out" / "index.html").read_text()
+    assert 'href="manual/"' in front and "pipx install" in front and str(Path.home()) not in front
