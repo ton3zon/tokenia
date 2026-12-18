@@ -88,6 +88,8 @@ def env(tmp_path, monkeypatch):
         {"slug": "gpt-6.10-sol", "visibility": "list"},
         {"slug": "gpt-7-sol", "visibility": "hide"},
         {"slug": "gpt-6-luna", "visibility": "list"},
+        {"slug": "gpt-6.3-astra", "visibility": "list"},
+        {"slug": "gpt-6.1-terra", "visibility": "list"},
     ]}))
     monkeypatch.setenv("CODEX_HOME", str(codex_home))
     monkeypatch.setenv("HOME", str(tmp_path / "home"))  # the CLIs' own folders: ~/.claude, ~/.cursor

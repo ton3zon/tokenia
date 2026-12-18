@@ -156,7 +156,7 @@ models of the providers it is set up with (see Models).
 {models_table}
 {missing_note}
 The "runs on" column says where each runs. Agent patterns such as `gpt-*-sol` resolve to the newest model the CLI offers,
-checked at start and every {config.model_refresh_seconds / 3600:g} hours; a `-flash` model is the fast one of its vendor.
+checked at start and every {config.model_refresh_seconds / 3600:g} hours; Claude Code and Codex come in three tiers: `-max` the strongest, the plain name the everyday one, `-flash` the fast, cheap one; Cursor has a `-flash` too.
 
 ## Agent options
 

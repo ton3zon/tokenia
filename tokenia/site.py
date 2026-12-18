@@ -43,8 +43,8 @@ print(r.choices[0].message.content)
 
 ## What it does
 
-- **Agents as models:** `claude`, `codex`, `cursor` (each with a faster `-flash`), and OpenCode on
-  any chat model you configure, as headless calls.
+- **Agents as models:** `claude`, `codex` (each also as `-max`, the strongest, and `-flash`, the fast one), `cursor`,
+  and OpenCode on any chat model you configure, as headless calls.
 - **Sessions:** persistent conversations with a workspace, instructions, MCP servers and tools.
   Turns run in the background, stream, take messages mid-turn, compact or cancel; `tokenia open`
   continues a session in the CLI itself.

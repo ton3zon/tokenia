@@ -36,6 +36,7 @@ def test_models_resolve_patterns(env):
     data = {m["id"]: m for m in env.client.get("/v1/models").json()["data"]}
     assert data["codex"]["model"] == "gpt-6.10-sol"  # gpt-7-sol is hidden
     assert data["codex-flash"]["model"] == "gpt-6-luna"
+    assert data["codex-max"]["model"] == "gpt-6.3-astra" and data["claude-max"]["model"] == "fable"
     assert data["cursor"]["model"] == "grok-4.10-high"
     assert data["claude"]["model"] == "opus" and data["claude"]["effort"] == "high"
     # No alpha.toml or beta.toml here, so the OpenCode models built on their chat models are missing.

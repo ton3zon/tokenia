@@ -54,8 +54,11 @@ class ModelConfig:
 DEFAULT_MODELS: dict[str, ModelConfig] = {
     m.id: m
     for m in (
+        # Each CLI's tiers: -max the strongest, the plain name the everyday one, -flash the fast, cheap one.
+        ModelConfig("claude-max", "claude", "fable", "high", "Claude Code agent: newest Fable"),
         ModelConfig("claude", "claude", "opus", "high", "Claude Code agent: newest Opus"),
         ModelConfig("claude-flash", "claude", "haiku", "high", "Claude Code agent: newest Haiku"),
+        ModelConfig("codex-max", "codex", "gpt-*-astra", "high", "Codex agent: newest Astra"),
         ModelConfig("codex", "codex", "gpt-*-sol", "high", "Codex agent: newest Sol"),
         ModelConfig("codex-flash", "codex", "gpt-*-luna", "high", "Codex agent: newest Luna"),
         ModelConfig("cursor", "cursor", "grok-*-high", None, "Cursor agent: newest Grok"),

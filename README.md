@@ -4,8 +4,9 @@ One OpenAI-compatible API for the coding agents on your machine, **Claude Code, 
 and OpenCode**, and for the model providers you use.
 
 - **Agents as models:** `POST /v1/chat/completions` or `/v1/responses` with `"model": "claude"`
-  runs Claude Code headless in a workspace you name. `codex` and `cursor` work the same way (each
-  also has a `-flash` model: a faster, cheaper one), and OpenCode runs on any chat model you
+  runs Claude Code headless in a workspace you name. `codex` and `cursor` work the same way. Claude
+  Code and Codex come in three tiers (`-max` the strongest, the plain name the everyday one,
+  `-flash` the fast, cheap one); Cursor has a `-flash` too, and OpenCode runs on any chat model you
   configure. It uses your existing CLI logins and plans.
 - **Sessions:** persistent conversations with a workspace, extra folders the agent may use, instructions,
   MCP servers and tools. Turns can run in the background, be streamed, steered mid-turn, compacted or

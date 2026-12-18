@@ -18,6 +18,10 @@
 # Models: model is the CLI's alias, an exact model id, or a pattern ("gpt-*-sol") that
 # resolves to the newest matching model; effort is the reasoning effort.
 #
+# [models.claude-max]
+# model = "fable"
+# effort = "high"
+#
 # [models.claude]
 # model = "opus"
 # effort = "high"
@@ -25,5 +29,7 @@
 # [models.claude-flash]
 # model = "haiku"
 # effort = "high"
+#
+# A model of your own is a table like these: e.g. [models.claude-sonnet] with model = "sonnet".
 #
 # enabled = false                # in a model's table: removes that model

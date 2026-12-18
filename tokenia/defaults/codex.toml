@@ -17,6 +17,10 @@
 # Models: model is the CLI's alias, an exact model id, or a pattern ("gpt-*-sol") that
 # resolves to the newest matching model; effort is the reasoning effort.
 #
+# [models.codex-max]
+# model = "gpt-*-astra"
+# effort = "high"
+#
 # [models.codex]
 # model = "gpt-*-sol"
 # effort = "high"
@@ -24,5 +28,7 @@
 # [models.codex-flash]
 # model = "gpt-*-luna"
 # effort = "high"
+#
+# A model of your own is a table like these: e.g. [models.codex-terra] with model = "gpt-*-terra".
 #
 # enabled = false                # in a model's table: removes that model
