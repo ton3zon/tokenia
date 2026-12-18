@@ -24,8 +24,10 @@ from .config import Config
 
 WEEK = 7 * 86400
 
-# "Current week (all models): 4% used · resets Dec 12, 2pm (America/Los_Angeles)"
-CLAUDE_LINE = re.compile(r"^Current (?P<label>[^:]+): (?P<used>\d+(?:\.\d+)?)% used · resets (?P<when>.+?) \((?P<tz>[^)]+)\)\s*$")
+# "Current week (all models): 4% used · resets Dec 12, 2pm (America/Los_Angeles)"; newer versions add
+# notes between them ("29% used · day 6 of 7 · resets ...").
+CLAUDE_LINE = re.compile(r"^Current (?P<label>[^:]+): (?P<used>\d+(?:\.\d+)?)% used(?: · (?!resets )[^·]*)* · "
+                         r"resets (?P<when>.+?) \((?P<tz>[^)]+)\)\s*$")
 CLAUDE_TIME = re.compile(
     r"^(?:(?P<month>[A-Z][a-z]{2}) (?P<day>\d{1,2}),? (?:at )?)?(?P<hour>\d{1,2})(?::(?P<minute>\d{2}))?\s*(?P<ampm>am|pm)$"
 )

@@ -46,7 +46,7 @@ a login (a machine serving other devices), run `loginctl enable-linger $USER` on
 ```sh
 tokenia restart                    # after editing the config; waits for running turns (--force)
 tokenia start | stop | logs -f
-tokenia run --port 8000            # in the foreground
+tokenia run                        # in the foreground, instead of the service (one Tokenia per data folder)
 tokenia sessions                   # list sessions; tokenia open <session> continues one in its CLI
 tokenia import claude:<id>         # make a session of a conversation you had in the CLI
 tokenia selftest [cli …]           # after a CLI update: does what Tokenia relies on still work?

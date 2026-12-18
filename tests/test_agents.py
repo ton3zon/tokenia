@@ -210,7 +210,7 @@ def test_claude_usage_text_and_reset_times():
     tz = ZoneInfo("America/Los_Angeles")
     now = datetime(2026, 12, 7, 9, 0, tzinfo=tz).timestamp()
     text = ("Current session: 25% used · resets 11:30am (America/Los_Angeles)\n"
-            "Current week (all models): 4% used · resets Dec 12, 2pm (America/Los_Angeles)\n"
+            "Current week (all models): 4% used · day 6 of 7 · resets Dec 12, 2pm (America/Los_Angeles)\n"
             "Current week (Sonnet 5.5): 1% used · resets Jan 2, 9am (America/Los_Angeles)\n"
             "Current week (odd): 3% used · resets someday (America/Los_Angeles)\n")
     session, week, sonnet, odd = parse_claude_usage(text, now)

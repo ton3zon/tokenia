@@ -155,7 +155,7 @@ def create_app(config: Config, transport: httpx.AsyncBaseTransport | None = None
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # Tokenia clears folders of its own in its root (tmp/): never in a folder that isn't Tokenia's.
         if not config.db_path.exists() and config.root.is_dir():
-            strangers = [p.name for p in config.root.iterdir() if p.name not in ("log", "tmp")]
+            strangers = [p.name for p in config.root.iterdir() if p.name not in ("log", "tmp", "tokenia.lock")]
             if strangers:
                 raise RuntimeError(f"storage.root {config.root} holds files that aren't Tokenia's ({strangers[0]}): "
                                    "give Tokenia a folder of its own")

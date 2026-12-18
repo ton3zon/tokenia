@@ -250,7 +250,8 @@ def terminal_command(vendor: str, argv: list[str], workspace: Path) -> list[str]
     """Codex takes its answers as options: no update prompt, the folder trusted."""
     if vendor == "codex":
         return [argv[0], "-c", "check_for_update_on_startup=false",
-                "-c", f'projects."{workspace}".trust_level="trusted"', *argv[1:]]
+                # An inline table: Codex splits a dotted key at every dot, quoted or not (~/.local/...).
+                "-c", f'projects={{{json.dumps(str(workspace))}={{trust_level="trusted"}}}}', *argv[1:]]
     return argv
 
 

@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import logging
 import logging.handlers
 import os
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -49,8 +51,10 @@ USAGE
   tokenia keys add NAME     Make an API key for a device and print it
   tokenia keys list         Device names that have a key
   tokenia run [--port N] [--config FILE]
-                            Run in the foreground (what the service runs)
-  tokenia install           Install this command and the service (starts at login)
+                            Run in the foreground (what the service runs); one Tokenia
+                            per data folder: another config needs its own [storage] root
+  tokenia install           Install this command and the service (starts at login; without
+                            a systemd user session, only the config templates)
   tokenia uninstall         Remove both; config and data are kept
   tokenia -h, --help        Show this help
 
@@ -140,19 +144,40 @@ def run(args: argparse.Namespace) -> int:
     root.setLevel(logging.INFO)
     # httpx logs every request's full URL, query string included (signed download links).
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    # Before startup changes anything (it clears tmp/ and fails the turns it finds running): one Tokenia
+    # per data folder, and the port is ours.
+    lock = open(config.root / "tokenia.lock", "a+")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        lock.seek(0)
+        raise Failure(f"another Tokenia (pid {lock.read().strip() or '?'}) runs on {config.root}; "
+                      "give this one its own [storage] root") from None
+    lock.seek(0), lock.truncate(), lock.write(str(os.getpid())), lock.flush()
+    listener = socket.socket(socket.AF_INET6 if ":" in config.host else socket.AF_INET, socket.SOCK_STREAM)
+    listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try:
+        listener.bind((config.host, config.port))
+    except OSError as exc:
+        raise Failure(f"can't listen on {config.host}:{config.port}: {exc.strerror or exc}") from None
     print(f"Tokenia on http://{config.host}:{config.port}, logs in {config.log_dir}", file=sys.stderr)
-    uvicorn.run(create_app(config), host=config.host, port=config.port, log_config=None, access_log=False,
-                # Callers keep connections open between polls (some poll every few seconds); uvicorn's
-                # default of 5 s would close one just as it is reused ("Server disconnected").
-                timeout_keep_alive=75)
-    return 0
+    server = uvicorn.Server(uvicorn.Config(
+        create_app(config), host=config.host, port=config.port, log_config=None, access_log=False,
+        # Callers keep connections open between polls (some poll every few seconds); uvicorn's
+        # default of 5 s would close one just as it is reused ("Server disconnected").
+        timeout_keep_alive=75))
+    server.run(sockets=[listener])
+    return 0 if server.started else 1
 
 
 # The service -------------------------------------------------------------------
 
 
 def systemctl(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    done = subprocess.run(["systemctl", "--user", *args], capture_output=True, text=True)
+    try:
+        done = subprocess.run(["systemctl", "--user", *args], capture_output=True, text=True)
+    except FileNotFoundError:
+        done = subprocess.CompletedProcess(["systemctl"], 1, "", "systemctl is not installed")
     if check and done.returncode != 0:
         raise Failure(done.stderr.strip() or f"systemctl {' '.join(args)} failed")
     return done
@@ -265,15 +290,19 @@ def restart(args: argparse.Namespace) -> int:
 
 def status(args: argparse.Namespace) -> int:
     state = unit_state()
-    if state.get("LoadState") != "loaded":
+    health = get("/health")
+    if state.get("LoadState") == "loaded" and state.get("ActiveState") == "active":
+        autostart = "starts at login" if state.get("UnitFileState") == "enabled" else "doesn't start at login"
+        print(f"tokenia: running (pid {state.get('MainPID')}, since {state.get('ActiveEnterTimestamp')}), {autostart}")
+    elif health:  # `tokenia run`, not the service
+        print("tokenia: running in the foreground (`tokenia run`), not as the service")
+    elif state.get("LoadState") != "loaded":
         print("tokenia: not installed (run `tokenia install`)")
         return 3
-    autostart = "starts at login" if state.get("UnitFileState") == "enabled" else "doesn't start at login"
-    if state.get("ActiveState") != "active":
+    else:
+        autostart = "starts at login" if state.get("UnitFileState") == "enabled" else "doesn't start at login"
         print(f"tokenia: {state.get('ActiveState', 'unknown')}, {autostart}")
         return 3
-    print(f"tokenia: running (pid {state.get('MainPID')}, since {state.get('ActiveEnterTimestamp')}), {autostart}")
-    health = get("/health")
     if not health:
         print("  not answering yet (starting, or stuck: see `tokenia logs`)")
         return 0
@@ -529,6 +558,10 @@ def install(args: argparse.Namespace) -> int:
     else:
         write(command, launcher(), 0o755)
         installed = f"{command} and the service"
+    if systemctl("show-environment", check=False).returncode != 0:
+        print("No systemd user session here, so no service was installed: run `tokenia run` yourself "
+              "(in a terminal, tmux, or your own supervisor).")
+        return 0
     write(unit_path(), unit(), 0o644)
     systemctl("daemon-reload")
     systemctl("enable", UNIT)

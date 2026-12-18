@@ -38,7 +38,7 @@ def home(tmp_path, monkeypatch):
         {"id": "image-local", "type": "image", "provider": "local", "model": "qwen", "status": "unloaded"}]}
     answers = {"/health": health, "/v1/models": models, "/v1/sessions": {"data": []}}
     monkeypatch.setattr(cli, "get", lambda path, timeout=3: answers.get(path))
-    return SimpleNamespace(path=tmp_path, calls=calls, state=state, health=health)
+    return SimpleNamespace(path=tmp_path, calls=calls, state=state, health=health, answers=answers)
 
 
 def test_help(capsys):
@@ -87,7 +87,10 @@ def test_a_broken_config_leaves_the_service_alone(home, monkeypatch, capsys):
 
 
 def test_status(home, capsys):
+    assert cli.main(["status"]) == 0 and "foreground" in capsys.readouterr().out  # `tokenia run` answers
+    health = home.answers.pop("/health")
     assert cli.main(["status"]) == 3 and "inactive" in capsys.readouterr().out
+    home.answers["/health"] = health
     home.state["ActiveState"] = "active"
     assert cli.main(["status"]) == 0
     out = capsys.readouterr().out
@@ -97,6 +100,7 @@ def test_status(home, capsys):
     assert ["cursor", "agent", "unavailable", "cursor", "–", "(agent", "is", "not", "installed)"] in lines
     assert ["image-local", "image", "unloaded", "local", "qwen"] in lines
     home.state["LoadState"] = "not-found"
+    home.answers.pop("/health")
     assert cli.main(["status"]) == 3 and "not installed" in capsys.readouterr().out
 
 
@@ -164,8 +168,10 @@ def test_selftest_refuses_an_unknown_cli_and_sets_up_codex_for_a_terminal(home, 
     from tokenia import selftest
 
     assert cli.main(["selftest", "nope"]) == 2 and "no such CLI: nope" in capsys.readouterr().err
-    argv = selftest.terminal_command("codex", ["codex", "-C", "/w", "resume", "t1"], Path("/w"))
-    assert argv[:5] == ["codex", "-c", "check_for_update_on_startup=false", "-c", 'projects."/w".trust_level="trusted"']
+    argv = selftest.terminal_command("codex", ["codex", "-C", "/w", "resume", "t1"], Path("/home/me/.local/w"))
+    # An inline table: Codex splits a dotted key at every dot, even quoted (".local").
+    assert argv[:5] == ["codex", "-c", "check_for_update_on_startup=false", "-c",
+                        'projects={"/home/me/.local/w"={trust_level="trusted"}}']
     assert argv[5:] == ["-C", "/w", "resume", "t1"]
     assert selftest.ESCAPES.sub(b"", b"\x1b[1mYes,\x1b[1CI\x1b[1Ctrust this folder") == b"Yes,Itrustthisfolder"
 
@@ -180,4 +186,30 @@ def test_the_log_keeps_exceptions_without_their_message():
     assert cli.no_crash_messages(record) and record.exc_info is None
     text = record.getMessage()
     assert text.startswith("Exception in ASGI: KeyError") and "prompt" not in text and "test_cli.py" in text
+
+
+def test_a_second_tokenia_on_the_same_data_or_port_changes_nothing(tmp_path, capsys):
+    import fcntl
+    import logging
+    import socket
+
+    taken = socket.socket()
+    taken.bind(("127.0.0.1", 0))
+    port = taken.getsockname()[1]
+    (tmp_path / "config.toml").write_text(f'[storage]\nroot = "{tmp_path / "data"}"\n')
+    (tmp_path / "data" / "tmp").mkdir(parents=True)
+    (tmp_path / "data" / "tmp" / "resp_1-private").mkdir()  # a running turn's folder
+    handlers = logging.getLogger().handlers[:]
+    try:
+        assert cli.main(["run", "--config", str(tmp_path / "config.toml"), "--port", str(port)]) == 1
+        assert f"can't listen on 127.0.0.1:{port}" in capsys.readouterr().err
+        with open(tmp_path / "data" / "tokenia.lock", "a+") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)
+            held.truncate(0), held.write("4242"), held.flush()  # what a running Tokenia writes
+            assert cli.main(["run", "--config", str(tmp_path / "config.toml"), "--port", str(port)]) == 1
+            assert "another Tokenia (pid 4242)" in capsys.readouterr().err
+    finally:
+        logging.getLogger().handlers[:] = handlers
+        taken.close()
+    assert (tmp_path / "data" / "tmp" / "resp_1-private").exists()
 
