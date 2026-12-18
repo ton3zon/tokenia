@@ -54,7 +54,7 @@ USAGE
                             Run in the foreground (what the service runs); one Tokenia
                             per data folder: another config needs its own [storage] root
   tokenia install           Install this command and the service (starts at login; without
-                            a systemd user session, only the config templates)
+                            a systemd user session, the command and config templates only)
   tokenia uninstall         Remove both; config and data are kept
   tokenia -h, --help        Show this help
 
@@ -559,6 +559,8 @@ def install(args: argparse.Namespace) -> int:
         write(command, launcher(), 0o755)
         installed = f"{command} and the service"
     if systemctl("show-environment", check=False).returncode != 0:
+        if installed != "the service":
+            print(f"Installed {command}.")
         print("No systemd user session here, so no service was installed: run `tokenia run` yourself "
               "(in a terminal, tmux, or your own supervisor).")
         return 0

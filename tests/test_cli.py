@@ -58,6 +58,14 @@ def test_install_and_uninstall(home):
     assert not command.exists() and not unit.exists() and ("stop", "tokenia.service") in home.calls
 
 
+def test_install_without_a_systemd_user_session(home, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "systemctl", lambda *args, check=True: subprocess.CompletedProcess(args, 1, "", "no bus"))
+    assert cli.main(["install"]) == 0
+    out = capsys.readouterr().out
+    assert f"Installed {home.path / '.local/bin/tokenia'}." in out and "run `tokenia run` yourself" in out
+    assert not (home.path / ".config/systemd/user/tokenia.service").exists()
+
+
 def test_install_leaves_strangers_alone(home, capsys):
     command = home.path / ".local/bin/tokenia"
     command.parent.mkdir(parents=True)
