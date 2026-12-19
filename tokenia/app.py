@@ -5,8 +5,10 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import functools
+import ipaddress
 import json
 import logging
+import os
 import shutil
 import time
 from dataclasses import dataclass
@@ -18,7 +20,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, PlainTextResponse, HTMLResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import manual, tools
+from . import manual, peers, tools
 from .agents import VENDORS
 from .agents.models import ModelRegistry
 from .config import OPEN_PATHS, Config, ServiceModel
@@ -58,6 +60,19 @@ class Gatekeeper:
         self.app = app
         self.config = config
 
+    def needs_key(self, scope: dict[str, Any], host: str | None) -> bool:
+        """Callers outside keyless_clients need a key; so do other accounts on this machine, unless
+        keyless_other_users. Tokenia's own calls to itself (in-process, port 0) never do."""
+        if self.config.needs_key(host):
+            return True
+        client = scope.get("client")
+        if self.config.keyless_other_users or (client and client[1] == 0):
+            return False
+        uid = peers.owner(client, scope.get("server"))
+        if uid is None:  # not a socket of this machine: a device in keyless_clients, unless it is loopback
+            return loopback(host)
+        return uid != os.getuid()
+
     async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
@@ -94,7 +109,7 @@ class Gatekeeper:
                                       "add it to server.hostnames", "permission_error"))
             elif cross_site(headers):
                 await refuse(ApiError(403, "requests from web pages of other sites are refused", "permission_error"))
-            elif self.config.needs_key(host) and scope["path"] not in OPEN_PATHS:
+            elif self.needs_key(scope, host) and scope["path"] not in OPEN_PATHS:
                 key = api_key(scope)
                 who = (self.config.key_name(key) if key else None) or "-"
                 if who == "-":
@@ -108,6 +123,15 @@ class Gatekeeper:
         finally:
             access.info("%s %s %s %s %s %.0fms", host, who, scope["method"], scope["path"], status,
                         (time.monotonic() - started) * 1000)
+
+
+def loopback(host: str | None) -> bool:
+    try:
+        address = ipaddress.ip_address(host or "")
+    except ValueError:
+        return False
+    return address.is_loopback or bool(address.version == 6 and address.ipv4_mapped
+                                       and address.ipv4_mapped.is_loopback)
 
 
 def cross_site(headers: dict[str, str]) -> bool:

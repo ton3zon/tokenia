@@ -16,6 +16,7 @@ from fastapi.testclient import TestClient
 
 from tokenia.app import create_app
 from tokenia.config import load_config
+from tokenia.peers import owner as real_owner  # before the autouse fixture stands in for it
 
 
 def sse_data(text: str) -> list:
@@ -1268,3 +1269,33 @@ def test_the_published_manual_shows_nothing_of_the_machine_it_is_built_on(tmp_pa
     assert site.main([str(tmp_path / "out")]) == 0 and (tmp_path / "out" / "manual" / "index.html").exists()
     front = (tmp_path / "out" / "index.html").read_text()
     assert 'href="manual/"' in front and "pipx install" in front and str(Path.home()) not in front
+
+
+def test_other_accounts_on_this_machine_need_a_key(env, monkeypatch):
+    c = env.client
+    monkeypatch.setattr("tokenia.peers.owner", lambda client, server: os.getuid() + 1)
+    assert c.get("/v1/sessions").status_code == 401
+    assert c.get("/health").status_code == 200  # open to every allowed caller
+    with TestClient(create_app(replace(env.config, api_keys={LAPTOP_KEY: "other"})),
+                    client=("127.0.0.1", 50001)) as other:
+        assert other.get("/v1/sessions", headers={"Authorization": f"Bearer {LAPTOP_KEY}"}).status_code == 200
+    monkeypatch.setattr("tokenia.peers.owner", lambda client, server: None)  # loopback, owner unknown
+    assert c.get("/v1/sessions").status_code == 401
+    with TestClient(create_app(replace(env.config, keyless_other_users=True)), client=("127.0.0.1", 50001)) as old:
+        assert old.get("/v1/sessions").status_code == 200
+
+
+def test_the_owner_of_a_real_local_connection_is_found():
+    import socket
+
+    server = socket.socket()
+    server.bind(("127.0.0.1", 0))
+    server.listen()
+    client = socket.create_connection(server.getsockname())
+    try:
+        assert real_owner(client.getsockname(), server.getsockname()) == os.getuid()
+        assert real_owner(("10.9.9.9", 1234), server.getsockname()) is None  # not a socket here
+    finally:
+        client.close()
+        server.close()
+

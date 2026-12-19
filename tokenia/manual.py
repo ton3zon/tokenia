@@ -86,14 +86,15 @@ models of the providers it is set up with (see Models).
 
 - **Base URL:** `{base_url}/` (OpenAI-style paths under `/v1`)
 - **Who can call:** {who}; everyone else gets `403`.
-- **API key:** needed from every device except this machine itself. Send
+- **API key:** needed from every caller except Tokenia's own account on this machine (other
+  accounts here need one too, unless `server.keyless_other_users`). Send
   `Authorization: Bearer <key>` (what the OpenAI SDKs do with `api_key=`) or `X-Api-Key: <key>`.
   Keys are in `{cfg}/keys.toml` on this machine. `/help`, `/help.md`
   and `/health` need no key. The examples below leave the key out of curl: add
   `-H "Authorization: Bearer $TOKENIA_KEY"` when calling from another device.
 - **Format:** JSON in, JSON out (with or without a `Content-Type` header, so plain `curl -d` works); streams are server-sent events.
 - **OpenAI compatible:** the official SDKs work
-  (`OpenAI(base_url="{v1}", api_key="<your key>")`; on this machine any value will do). Tokenia's
+  (`OpenAI(base_url="{v1}", api_key="<your key>")`; from your own account on this machine any value will do). Tokenia's
   own fields go in `extra_body`.
 - **Errors:** OpenAI style, `{{"error": {{"message", "type", "param", "code"}}}}`.
   `400` bad request (the message names the field), `401` missing or wrong API key,

@@ -60,7 +60,7 @@ tokenia uninstall                  # removes the command and service, keeps conf
 ```python
 from openai import OpenAI
 
-client = OpenAI(base_url="http://127.0.0.1:65535/v1", api_key="local")  # no key needed on this machine
+client = OpenAI(base_url="http://127.0.0.1:65535/v1", api_key="local")  # no key for your own account
 
 # A headless agent run in a workspace
 r = client.chat.completions.create(model="claude-flash",
@@ -115,16 +115,18 @@ A provider whose API is not OpenAI-compatible can be put behind a small adapter 
 passes every field through, so the adapter can offer the provider's own options as extra fields.
 
 **Other devices:** set `host = "0.0.0.0"` and list their networks in `allowed_clients`
-(`config.toml`). Every caller except this machine then needs an API key
+(`config.toml`). Every caller except your own account on this machine then needs an API key
 (`Authorization: Bearer <key>`); `/help` and `/health` are open. A name they reach this machine by
 (other than its own hostname, e.g. a Tailscale MagicDNS name) goes in `hostnames`.
 
 **Security:** an agent run can do whatever its CLI can as your user, and `extra_access: "yolo"`
 lifts the CLIs' sandboxes, so **an API key is shell access to your account**: give keys only to
-devices you trust as you trust yourself. Callers on this machine need no key, so anything that
-forwards connections to Tokenia from this machine (a reverse proxy, an SSH or Cloudflare tunnel)
-makes every caller look local: put such a forwarder in front with its own authentication, or
-don't use one. Web pages in a browser are refused, so a site you visit can't call Tokenia.
+devices and people you trust as you trust yourself. On this machine only your own account goes
+keyless: Tokenia looks up which account each local connection comes from, and other accounts
+need a key like any device (`keyless_other_users = true` turns that off). So anything that
+forwards connections to Tokenia while running as you (an SSH or Cloudflare tunnel, a reverse proxy
+started from your account) makes every caller look like you: put such a forwarder in front with
+its own authentication, or don't use one. Web pages in a browser are refused, so a site you visit can't call Tokenia.
 
 **Data:** `~/.local/share/tokenia/` (or `[storage] root`, a folder of Tokenia's own): the
 database (sessions and response records), logs, temporary files and OpenCode's per-session

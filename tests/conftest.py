@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import stat
 import sys
 from dataclasses import replace
@@ -59,6 +60,12 @@ def home_setup(folder: Path) -> Path:
     (folder / "providers" / "local-images.toml").write_text('base_url = "http://127.0.0.1:9910/v1"\nlocal = true\n'
                                                     '[models.image-local]\ntype = "image"\nmodel = "qwen-image-2.1"\n')
     return folder / "config.toml"
+
+
+@pytest.fixture(autouse=True)
+def own_account(monkeypatch):
+    """Test clients have no real socket: let local ones be this account's (tests of other accounts change it)."""
+    monkeypatch.setattr("tokenia.peers.owner", lambda client, server: os.getuid())
 
 
 @pytest.fixture(autouse=True)

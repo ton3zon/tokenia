@@ -148,7 +148,7 @@ def load_providers(folder: Path) -> dict[str, ServiceModel]:
 
 # What config.toml may set, by section.
 KNOWN = {
-    "server": {"host", "port", "allowed_clients", "keyless_clients", "hostnames"},
+    "server": {"host", "port", "allowed_clients", "keyless_clients", "keyless_other_users", "hostnames"},
     "storage": {"root", "result_ttl_hours", "record_ttl_days", "purge_minutes", "log_max_mb", "log_files"},
     "agents": {"timeout_seconds", "max_concurrent", "quota_cache_seconds", "quota_timeout_seconds", "live_minutes",
                "model_refresh_hours", "command_timeout_seconds", "background_grace_seconds", "max_instructions"},
@@ -311,6 +311,7 @@ class Config:
     video_timeout_seconds: float = 120.0  # a provider's answer about a video job (not the video itself)
     tools: ToolsConfig = field(default_factory=ToolsConfig)
     hostnames: frozenset[str] = frozenset()  # names other than IPs, localhost and this machine's that callers use
+    keyless_other_users: bool = False  # True: other accounts on this machine need no key either
 
     @property
     def db_path(self) -> Path:
@@ -397,6 +398,12 @@ def local_url(host: str, port: int) -> str:
     """Where this machine reaches Tokenia: loopback when it listens everywhere, else its address."""
     host = "127.0.0.1" if host in ("0.0.0.0", "::", "") else host
     return f"http://{'[' + host + ']' if ':' in host else host}:{port}"
+
+
+def _switch(value: Any, name: str) -> bool:
+    if not isinstance(value, bool):
+        raise ValueError(f"{name} must be true or false")
+    return value
 
 
 def _positive(value: Any, name: str) -> float:
@@ -539,6 +546,7 @@ def load_config(path: Path | None = None, port: int | None = None) -> Config:
     return Config(
         host=str(server.get("host", "127.0.0.1")),
         hostnames=frozenset(str(name).lower() for name in server.get("hostnames", [])),
+        keyless_other_users=_switch(server.get("keyless_other_users", False), "server.keyless_other_users"),
         port=port,
         allowed_clients=allowed,
         keyless_clients=keyless,

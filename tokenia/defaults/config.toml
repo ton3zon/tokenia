@@ -15,6 +15,7 @@
 # port = 65535
 # allowed_clients = ["127.0.0.0/8", "::1/128"]   # e.g. add "192.168.1.0/24" (a LAN), "100.64.0.0/10" (Tailscale)
 # keyless_clients = ["127.0.0.0/8", "::1/128"]   # everyone else needs a key from keys.toml
+# keyless_other_users = false   # on this machine, only Tokenia's own account goes keyless; true: every account
 # hostnames = []                # names callers reach this machine by, besides IP addresses, localhost and its own
 #                                # name (e.g. a Tailscale MagicDNS name); others are refused (DNS rebinding)
 
