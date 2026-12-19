@@ -55,6 +55,21 @@ print(r.choices[0].message.content)
 - **Quota:** what is left of your Claude and Codex plans' usage windows.
 - **Private by default:** listens on localhost only; prompts and answers are never logged.
 
+## How it runs the agents
+
+Tokenia doesn't reimplement or imitate any agent: it runs the official CLIs you installed
+(`claude`, `codex`, `agent`, `opencode`), the way you would run them yourself.
+
+- **Sign-in stays with each CLI.** You log in with the CLI itself; Tokenia never reads, stores
+  or passes on its credentials.
+- **Usage is your own.** Turns count against your own plan or account, and each CLI applies its
+  own limits. Tokenia's quota figures come from what the CLIs report (Claude Code's `/usage`,
+  Codex's rate-limit query).
+- **Provider models** are called with the API keys you put in their files.
+
+Each service's terms still apply to how you use it: an API key that lets other people run agents
+gives them the use of your plan.
+
 ## Install
 
 Linux with systemd, Python 3.11+, and the agent CLIs you want, installed and logged in.
