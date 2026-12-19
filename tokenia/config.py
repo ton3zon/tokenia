@@ -188,6 +188,9 @@ class ToolsConfig:
     video: MediaTool | None = None
     servers: dict[str, dict[str, Any]] = field(default_factory=dict)  # name -> {url, headers, timeout}
     attach: dict[str, tuple[str, ...]] = field(default_factory=dict)  # "default", a vendor or a model id -> names
+    # Servers that act as one identity (a Telegram account, a mailbox): meant for one session at a
+    # time. Tokenia only reports it (GET /v1/tools); callers decide what to do with it.
+    exclusive: frozenset[str] = frozenset()
     path: Path | None = field(default=None, compare=False)  # the mcp.toml it came from (read again when it changes)
 
     @property
@@ -251,8 +254,10 @@ def load_tools(path: Path, vendors: set[str], models: set[str],
             raise ValueError(f"mcp.toml: servers.{name} needs a url (an MCP server over streamable HTTP)")
         if name in BUILTIN_TOOLS:
             raise ValueError(f"mcp.toml: servers.{name}: {name} is a built-in group's name; pick another")
-        if set(server) - {"url", "headers", "timeout"}:
-            raise ValueError(f"mcp.toml: unknown setting servers.{name}.{sorted(set(server) - {'url', 'headers', 'timeout'})[0]}")
+        if set(server) - {"url", "headers", "timeout", "exclusive"}:
+            raise ValueError(f"mcp.toml: unknown setting servers.{name}.{sorted(set(server) - {'url', 'headers', 'timeout', 'exclusive'})[0]}")
+        if not isinstance(server.get("exclusive", False), bool):
+            raise ValueError(f"mcp.toml: servers.{name}.exclusive must be true or false")
         if not isinstance(server.get("headers", {}), dict):
             raise ValueError(f"mcp.toml: servers.{name}.headers must be a table of header = \"value\"")
         timeout = server.get("timeout")
@@ -264,7 +269,9 @@ def load_tools(path: Path, vendors: set[str], models: set[str],
     audio = _media(builtin, "audio", "audio", services or {})
     vision = _media(builtin, "vision", "chat", services or {})
     video = _media(builtin, "video", "video", services or {})
-    tools = ToolsConfig(search=search, image=image, audio=audio, vision=vision, video=video, servers=servers)
+    exclusive = frozenset(name for name, server in _table(raw, "servers").items() if server.get("exclusive"))
+    tools = ToolsConfig(search=search, image=image, audio=audio, vision=vision, video=video, servers=servers,
+                        exclusive=exclusive)
     attach = {}
     for key, names in _table(raw, "attach").items():
         if key != "default" and key not in vendors and key not in models:
@@ -274,6 +281,10 @@ def load_tools(path: Path, vendors: set[str], models: set[str],
         missing = [n for n in names if n not in servers and n not in BUILTIN_TOOLS]
         if missing:
             raise ValueError(f"mcp.toml: attach.{key}: no tool server {', '.join(missing)}")
+        shared = [n for n in names if n in exclusive]
+        if shared:
+            raise ValueError(f"mcp.toml: attach.{key}: {', '.join(shared)} is exclusive (one session at a time): "
+                             "name it in a session's tools instead")
         attach[key] = tuple(n for n in names if n in servers or n in tools.builtin)  # a group switched off drops out
     return replace(tools, attach=attach, path=path)
 

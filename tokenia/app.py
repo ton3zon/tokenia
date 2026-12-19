@@ -382,7 +382,7 @@ def create_app(config: Config, transport: httpx.AsyncBaseTransport | None = None
                  "tools": [{"name": tool.name, "description": (tool.description or "").strip().split("\n")[0]}
                            for tool in await server.list_tools()]}
                 for name, server in tool_servers.items()]
-        data += [{"name": name, "builtin": False, "url": server["url"]}
+        data += [{"name": name, "builtin": False, "url": server["url"], "exclusive": name in hub.tools.exclusive}
                  for name, server in hub.tools.servers.items()]
         return {
             "object": "list", "data": data,

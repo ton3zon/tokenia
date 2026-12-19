@@ -494,9 +494,13 @@ its settings, takes `tokenia restart`.
   decides. A session keeps its list (`PATCH` replaces it); a name later removed from `mcp.toml`
   is skipped. This is how a server that is attached to nothing (say, a server meant for one session only)
   reaches just that session, with its URL and secret headers kept in `mcp.toml`.
+- **Exclusive servers:** `exclusive = true` on a server marks it as one identity (a Telegram
+  account, a mailbox): meant for one session at a time. Tokenia reports it in `GET /v1/tools`
+  and keeps it out of `[attach]` (which gives a server to many runs); which session gets it is
+  the caller's choice, by naming it in that session's `tools`.
 - **The list:** `GET /v1/tools` → `{{"data": [{{"name", "builtin", "url", "description", "tools":
   [{{"name", "description"}}]}}], "attach", "defaults": {{"<agent model>": [...]}}}}` (built-in groups
-  list their tools; your servers show only name and URL). `GET /v1/models` shows each agent
+  list their tools; your servers show name, URL and `exclusive`). `GET /v1/models` shows each agent
   model's defaults as `tools`.
 
 - **`web_search`** (group `search`): `query`, and optional `count`, `page`, `time_range` (`day`,

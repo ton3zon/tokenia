@@ -31,6 +31,8 @@ def test_mcp_toml(tmp_path):
                                  'headers = { A = "b" }\n[attach]\ndefault = ["kb"]\nopencode = ["search", "kb"]\n'
                                  'claude = []\n')
     assert tools.search.searxng == SEARX and tools.builtin == ("search",)
+    assert tools.exclusive == frozenset()
+    assert tools_from(tmp_path, '[servers.tg]\nurl = "x"\nexclusive = true\n').exclusive == {"tg"}
     assert tools.for_run("opencode-local", "opencode") == ("search", "kb")
     assert tools.for_run("claude", "claude") == () and tools.for_run("codex", "codex") == ("kb",)
     # A group that is off (no SearXNG set) drops out of attach.
@@ -42,6 +44,9 @@ def test_mcp_toml(tmp_path):
                          ('[servers.search]\nurl = "x"\n', "built-in group's name"),
                          ('[servers.kb]\nurl = "x"\nheaders = "A: b"\n', "kb.headers must be a table"),
                          ('[servers.kb]\nurl = "x"\ntimeout = "60"\n', "kb.timeout must be a positive number"),
+                         ('[servers.tg]\nurl = "x"\nexclusive = "yes"\n', "tg.exclusive must be true or false"),
+                         ('[servers.tg]\nurl = "x"\nexclusive = true\n[attach]\ndefault = ["tg"]\n',
+                          "attach.default: tg is exclusive"),
                          ('[builtin.search]\nsearxng = "x"\nresult = 3\n', "builtin.search.result")):
         with pytest.raises(ValueError, match=message):
             tools_from(tmp_path, bad)
@@ -344,6 +349,9 @@ def test_mcp_toml_is_read_again_when_it_changes(hub, tmp_path):
     c.post("/v1/responses", json={"model": "claude", "conversation": "new", "input": "hi"})
     assert hub.calls()[-1]["mcp_config"]["mcpServers"]["tg"]["headers"] == {"Authorization": "Bearer tg_secret"}
     assert [t["name"] for t in c.get("/v1/tools").json()["data"] if t["builtin"]] == ["search", "image"]  # kept
+    path.write_text('[servers.kb]\nurl = "http://kb/mcp"\n[servers.tg]\nurl = "http://tg/mcp"\nexclusive = true\n')
+    mine = {d["name"]: d["exclusive"] for d in c.get("/v1/tools").json()["data"] if not d["builtin"]}
+    assert mine == {"kb": False, "tg": True}
 
     path.write_text('[servers.tg]\nurl = 5\n')  # a mistake: the previous file stays
     assert names() == ["kb", "tg"]

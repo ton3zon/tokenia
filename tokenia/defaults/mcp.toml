@@ -44,6 +44,8 @@
 # url = "http://127.0.0.1:9000/mcp"
 # headers = { Authorization = "Bearer ..." }   # secrets go here, not in the url (Codex gets the url on its command line)
 # timeout = 60                   # seconds for one tool call
+# exclusive = false              # true: one identity (a Telegram account, a mailbox), for one session at a time:
+#                                # reported in GET /v1/tools, refused in [attach]
 
 # Which runs get which servers: an agent model's own list, else its platform's, else default.
 # A session or call can pick its own by name instead ("tools": [...], [] for none), or bring
