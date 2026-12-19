@@ -51,7 +51,7 @@ tokenia run                        # in the foreground, instead of the service (
 tokenia sessions                   # list sessions; tokenia open <session> continues one in its CLI
 tokenia import claude:<id>         # make a session of a conversation you had in the CLI
 tokenia selftest [cli …]           # after a CLI update: does what Tokenia relies on still work?
-tokenia keys add <name>            # an API key for another device
+tokenia keys add <name>            # an API key for another device or account (then tokenia restart)
 tokenia uninstall                  # removes the command and service, keeps config and data
 ```
 
@@ -88,7 +88,7 @@ with each setting commented and its default; an unknown setting is an error):
 | `claude.toml`, `codex.toml`, `cursor.toml`, `opencode.toml` | each agent platform: executable, settings, its models |
 | `providers/<name>.toml` | one model provider each |
 | `mcp.toml` | tool groups, your MCP servers, which runs get which (your servers and attachments are read again on change; built-in groups at restart) |
-| `keys.toml` | API keys for other devices, one `name = "key"` line each |
+| `keys.toml` | API keys for other devices and other accounts on this machine, one `name = "key"` line each |
 
 A provider:
 
@@ -123,7 +123,9 @@ passes every field through, so the adapter can offer the provider's own options 
 lifts the CLIs' sandboxes, so **an API key is shell access to your account**: give keys only to
 devices and people you trust as you trust yourself. On this machine only your own account goes
 keyless: Tokenia looks up which account each local connection comes from, and other accounts
-need a key like any device (`keyless_other_users = true` turns that off). So anything that
+need a key like any device (`keyless_other_users = true` turns that off). Give a device or account
+a key with `tokenia keys add <name>` (run from your own account; it prints the key), and take it
+back by deleting its line in `keys.toml`; restart after either. So anything that
 forwards connections to Tokenia while running as you (an SSH or Cloudflare tunnel, a reverse proxy
 started from your account) makes every caller look like you: put such a forwarder in front with
 its own authentication, or don't use one. Web pages in a browser are refused, so a site you visit can't call Tokenia.

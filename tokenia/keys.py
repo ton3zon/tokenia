@@ -1,7 +1,8 @@
 """API keys, one `name = "key"` line each, in ``~/.config/tokenia/keys.toml``.
 
 ``tokenia keys add <name>`` makes one and prints it; ``tokenia keys list`` shows the names.
-To revoke a device, delete its line. Restart the service after either.
+A key is for another device, or another account on this machine (only Tokenia's own account
+goes keyless). To revoke one, delete its line. Restart the service after either.
 """
 
 from __future__ import annotations

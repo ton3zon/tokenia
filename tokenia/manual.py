@@ -89,9 +89,10 @@ models of the providers it is set up with (see Models).
 - **API key:** needed from every caller except Tokenia's own account on this machine (other
   accounts here need one too, unless `server.keyless_other_users`). Send
   `Authorization: Bearer <key>` (what the OpenAI SDKs do with `api_key=`) or `X-Api-Key: <key>`.
-  Keys are in `{cfg}/keys.toml` on this machine. `/help`, `/help.md`
+  Keys are in `{cfg}/keys.toml` on this machine: `tokenia keys add <name>` makes one (and
+  prints it), deleting its line takes it back; restart after either. `/help`, `/help.md`
   and `/health` need no key. The examples below leave the key out of curl: add
-  `-H "Authorization: Bearer $TOKENIA_KEY"` when calling from another device.
+  `-H "Authorization: Bearer $TOKENIA_KEY"` when calling from another device or account.
 - **Format:** JSON in, JSON out (with or without a `Content-Type` header, so plain `curl -d` works); streams are server-sent events.
 - **OpenAI compatible:** the official SDKs work
   (`OpenAI(base_url="{v1}", api_key="<your key>")`; from your own account on this machine any value will do). Tokenia's

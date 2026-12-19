@@ -48,8 +48,9 @@ USAGE
   tokenia selftest [CLI…]   Check that each CLI (claude codex cursor opencode; all by default)
                             still does what Tokenia relies on, e.g. after it upgrades: a
                             throwaway session on its cheapest model, deleted after (a few cents)
-  tokenia keys add NAME     Make an API key for a device and print it
-  tokenia keys list         Device names that have a key
+  tokenia keys add NAME     Make an API key for a device or another account and print it
+                            (then restart); delete its line in keys.toml to take it back
+  tokenia keys list         Names that have a key
   tokenia run [--port N] [--config FILE]
                             Run in the foreground (what the service runs); one Tokenia
                             per data folder: another config needs its own [storage] root
